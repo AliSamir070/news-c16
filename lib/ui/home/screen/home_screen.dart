@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/core/resources/AssetsManager.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
-import 'package:news_c16/ui/articles/ArticlesWidget.dart';
+import 'package:news_c16/ui/articles/articles_widget/ArticlesWidget.dart';
 import 'package:news_c16/ui/home/widgets/HomeDrawer.dart';
 
 import '../../categories/CategoriesWidget.dart';

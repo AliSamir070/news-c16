@@ -5,9 +5,11 @@ import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/core/resources/AppConstants.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
 import 'package:news_c16/model/sources/SourcesResponse.dart';
+import 'package:provider/provider.dart';
 
-import '../../model/sources/Source.dart';
-import 'ArticlesList.dart';
+import '../../../model/sources/Source.dart';
+import '../articles_list/ArticlesList.dart';
+import 'ArticlesViewmodel.dart';
 
 class ArticlesWidget extends StatefulWidget {
   final category;
@@ -18,9 +20,68 @@ class ArticlesWidget extends StatefulWidget {
 }
 
 class _ArticlesWidgetState extends State<ArticlesWidget> {
+
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
+
+    return ChangeNotifierProvider(
+      create: (context) => ArticlesViewModel()..fetchSources(widget.category),
+      child: Consumer<ArticlesViewModel>(
+        builder: (BuildContext context, viewModel, Widget? child) {
+          if(viewModel.isLoading){
+            return Center(child: CircularProgressIndicator(),);
+          }
+          if(viewModel.errorMessage!=null){
+            return Column(
+              children: [
+                Text(viewModel.errorMessage??""),
+                ElevatedButton(onPressed: (){
+                 viewModel.fetchSources(widget.category);
+                }, child: Text("Try Again"))
+              ],
+            );
+          }
+          List<Source> sourcesList = viewModel.sources;
+          return Padding(
+            padding: REdgeInsets.all(16),
+            child: DefaultTabController(
+              length: sourcesList.length,
+              child: Column(
+                children: [
+                  TabBar(
+                      isScrollable: true,
+                      dividerHeight: 0,
+                      indicatorColor: ColorManager.lightPrimaryColor,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      tabAlignment: TabAlignment.center,
+                      unselectedLabelStyle:TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14.sp,
+                          color: ColorManager.lightPrimaryColor
+                      )  ,
+                      labelStyle: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16.sp,
+                          color: ColorManager.lightPrimaryColor
+                      ),
+                      tabs: sourcesList.map((source) => Tab(
+                        text: source.name,
+                      )).toList()
+                  ),
+                  SizedBox(height: 16.h,),
+                  Expanded(
+                    child: TabBarView(
+                        children:sourcesList.map((source) =>ArticlesList(source:source ,) ).toList()
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+
+      ),
+    )/*FutureBuilder(
         future: ApiManager.getSources(widget.category),
         builder: (context, snapshot) {
           if(snapshot.connectionState == ConnectionState.waiting){
@@ -87,6 +148,6 @@ class _ArticlesWidgetState extends State<ArticlesWidget> {
             ),
           );
         },
-    );
+    )*/;
   }
 }
