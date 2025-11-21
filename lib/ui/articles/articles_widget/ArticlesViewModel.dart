@@ -1,0 +1,37 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_c16/core/remote/network/ApiManager.dart';
+
+import '../../../model/sources/Source.dart';
+
+class ArticlesViewModel extends Cubit<ArticlesStates>{
+  ArticlesViewModel():super(ArticlesLoadingState());
+
+  fetchSources(String category)async{
+    try{
+      // handle loading
+      emit(ArticlesLoadingState());
+      var response = await ApiManager.getSources(category);
+      if(response.status=="error"){
+        // handle server error
+        emit(ArticlesErrorState(response.message??""));
+      }else{
+        // handle succces sources list
+        emit(ArticlesSuccessState(response.sources??[]));
+      }
+    }catch(e){
+      // handle exception error
+      emit(ArticlesErrorState(e.toString()));
+    }
+  }
+}
+
+abstract class ArticlesStates{}
+class ArticlesLoadingState extends ArticlesStates{}
+class ArticlesSuccessState extends ArticlesStates{
+  List<Source> sources;
+  ArticlesSuccessState(this.sources);
+}
+class ArticlesErrorState extends ArticlesStates{
+  String error;
+  ArticlesErrorState(this.error);
+}

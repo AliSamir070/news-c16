@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/model/articles/ArticlesResponse.dart';
 import 'package:news_c16/ui/articles/ArticleItem.dart';
+import 'package:news_c16/ui/articles/articles_list/ArticlesListViewModel.dart';
 
-import '../../model/articles/Article.dart';
-import '../../model/sources/Source.dart';
+import '../../../model/articles/Article.dart';
+import '../../../model/sources/Source.dart';
 
 class ArticlesList extends StatefulWidget {
   final Source source;
@@ -18,7 +20,36 @@ class ArticlesList extends StatefulWidget {
 class _ArticlesListState extends State<ArticlesList> {
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
+    return BlocProvider(
+        create: (context) => ArticlesListViewModel()..fetchArticles(widget.source.id!),
+      child: BlocBuilder<ArticlesListViewModel,ArticlesListStates>(
+        builder: (context, state) {
+          if(state is ArticlesSuccessState){
+            List<Article> articlesList = state.articles;
+            return ListView.separated(
+                itemBuilder: (context, index) => ArticleItem(
+                  article: articlesList[index],
+                ),
+                separatorBuilder: (context, index) => SizedBox(height: 16.h,),
+                itemCount: articlesList.length
+            );
+          }
+          if(state is ArticlesErrorState){
+            return Column(
+              children: [
+                Text(state.error),
+                ElevatedButton(onPressed: (){
+                  setState(() {
+
+                  });
+                }, child: Text("Try Again"))
+              ],
+            );
+          }
+          return Center(child: CircularProgressIndicator(),);
+        },
+      ),
+    )/*FutureBuilder(
         future: ApiManager.getArticles(widget.source.id!),
         builder: (context, snapshot) {
           if(snapshot.connectionState == ConnectionState.waiting){
@@ -58,6 +89,6 @@ class _ArticlesListState extends State<ArticlesList> {
               itemCount: articlesList.length
           );
         },
-    );
+    )*/;
   }
 }
