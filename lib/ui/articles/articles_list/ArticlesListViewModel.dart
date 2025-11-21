@@ -1,13 +1,24 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 
 import '../../../model/articles/Article.dart';
-
+import '../../../repository/NewsRepo.dart';
+@injectable
 class ArticlesListViewModel extends Cubit<ArticlesListStates>{
-  ArticlesListViewModel():super(ArticlesLoadingState());
+  NewsRepo newsRepo;
+  @factoryMethod
+  ArticlesListViewModel(this.newsRepo):super(ArticlesLoadingState());
 
   fetchArticles(String source)async{
-    try{
+    emit(ArticlesLoadingState());
+    var result = await newsRepo.FetchArticles(source);
+    result.fold((response){
+      emit(ArticlesSuccessState(response.articles??[]));
+    }, (error){
+      emit(ArticlesErrorState(error));
+    });
+   /* try{
       emit(ArticlesLoadingState());
       var response = await ApiManager.getArticles(source);
       if(response.status == "error"){
@@ -17,7 +28,7 @@ class ArticlesListViewModel extends Cubit<ArticlesListStates>{
       }
     }catch(e){
       emit(ArticlesErrorState(e.toString()));
-    }
+    }*/
   }
 }
 

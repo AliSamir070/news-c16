@@ -2,10 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_c16/core/DI/di.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/core/resources/AppConstants.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
+import 'package:news_c16/datasource_impl/sources_dao_impl/SourceApiDaoImpl.dart';
 import 'package:news_c16/model/sources/SourcesResponse.dart';
+import 'package:news_c16/repository_impl/SourcesRepoImpl.dart';
 import 'package:news_c16/ui/articles/articles_widget/ArticlesViewModel.dart';
 
 import '../../../model/sources/Source.dart';
@@ -22,8 +25,8 @@ class ArticlesWidget extends StatefulWidget {
 class _ArticlesWidgetState extends State<ArticlesWidget> {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-        create: (context) => ArticlesViewModel()..fetchSources(widget.category),
+    return BlocProvider(     // coupling -> (DI)
+        create: (context) => getIt.get<ArticlesViewModel>()..fetchSources(widget.category),
         child: BlocBuilder<ArticlesViewModel,ArticlesStates>(
             builder: (context, state) {
               if(state is ArticlesSuccessState){

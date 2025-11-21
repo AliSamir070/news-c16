@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_c16/core/DI/di.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
+import 'package:news_c16/datasource_impl/news_dao_impl/NewsApiDaoImpl.dart';
 import 'package:news_c16/model/articles/ArticlesResponse.dart';
+import 'package:news_c16/repository_impl/NewsRepoImpl.dart';
 import 'package:news_c16/ui/articles/ArticleItem.dart';
 import 'package:news_c16/ui/articles/articles_list/ArticlesListViewModel.dart';
 
@@ -20,8 +23,8 @@ class ArticlesList extends StatefulWidget {
 class _ArticlesListState extends State<ArticlesList> {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-        create: (context) => ArticlesListViewModel()..fetchArticles(widget.source.id!),
+    return BlocProvider(  // DI ??
+        create: (context) => getIt.get<ArticlesListViewModel>()..fetchArticles(widget.source.id!),
       child: BlocBuilder<ArticlesListViewModel,ArticlesListStates>(
         builder: (context, state) {
           if(state is ArticlesSuccessState){
