@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
-import 'package:news_c16/datasource/SourcesDao.dart';
-import 'package:news_c16/model/sources/SourcesResponse.dart';
+
+import '../../datasource/SourcesDao.dart';
+import '../../model/sources/SourcesResponse.dart';
 @Injectable(as: SourcesDao)
 class SourceApiDaoImpl implements SourcesDao{
   ApiManager apiManager;

@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
-import '../../model/articles/Article.dart';
+import '../../data/model/articles/Article.dart';
 class ArticleItem extends StatelessWidget {
   final Article article;
   const ArticleItem({required this.article});

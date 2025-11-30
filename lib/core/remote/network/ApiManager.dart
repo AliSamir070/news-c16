@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/resources/AppConstants.dart';
-import 'package:news_c16/model/articles/ArticlesResponse.dart';
-import 'package:news_c16/model/sources/SourcesResponse.dart';
+
+import '../../../data/model/articles/ArticlesResponse.dart';
+import '../../../data/model/sources/SourcesResponse.dart';
 @singleton
 class ApiManager{
   // private constructor

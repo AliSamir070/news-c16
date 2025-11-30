@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:news_c16/model/sources/SourcesResponse.dart';
+
+import '../model/sources/SourcesResponse.dart';
 
 abstract interface class SourcesDao{
   Future<Either<SourcesResponse,String>> FetchSources(String category);

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
 import 'package:news_c16/core/resources/StringsManager.dart';
-import 'package:news_c16/model/CategoryModel.dart';
 
+import '../../data/model/CategoryModel.dart';
 import 'CategoryItem.dart';
 
 class CategoriesWidget extends StatelessWidget {

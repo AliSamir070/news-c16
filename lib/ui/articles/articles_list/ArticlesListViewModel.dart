@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 
-import '../../../model/articles/Article.dart';
+import '../../../data/model/articles/Article.dart';
 import '../../../repository/NewsRepo.dart';
 @injectable
 class ArticlesListViewModel extends Cubit<ArticlesListStates>{

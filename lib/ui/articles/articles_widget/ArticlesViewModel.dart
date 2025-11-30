@@ -3,7 +3,8 @@ import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/repository/Sourcesrepo.dart';
 
-import '../../../model/sources/Source.dart';
+import '../../../data/model/sources/Source.dart';
+
 @injectable
 class ArticlesViewModel extends Cubit<ArticlesStates>{
   @factoryMethod
@@ -13,7 +14,7 @@ class ArticlesViewModel extends Cubit<ArticlesStates>{
     emit(ArticlesLoadingState());
     var result = await sourcesRepo.FetchSources(category);
     result.fold((response){
-      emit(ArticlesSuccessState(response.sources??[]));
+      emit(ArticlesSuccessState(response?.sources??[]));
     }, (error){
       emit(ArticlesErrorState(error));
     });

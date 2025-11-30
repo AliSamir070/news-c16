@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:news_c16/model/sources/SourcesResponse.dart';
 
 import '../../datasource/SourcesDao.dart';
+import '../../model/sources/SourcesResponse.dart';
 
 class SourceCacheDaoImpl implements SourcesDao{
   @override

@@ -6,12 +6,9 @@ import 'package:news_c16/core/DI/di.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
 import 'package:news_c16/core/resources/AppConstants.dart';
 import 'package:news_c16/core/resources/ColorManager.dart';
-import 'package:news_c16/datasource_impl/sources_dao_impl/SourceApiDaoImpl.dart';
-import 'package:news_c16/model/sources/SourcesResponse.dart';
-import 'package:news_c16/repository_impl/SourcesRepoImpl.dart';
 import 'package:news_c16/ui/articles/articles_widget/ArticlesViewModel.dart';
 
-import '../../../model/sources/Source.dart';
+import '../../../data/model/sources/Source.dart';
 import '../articles_list/ArticlesList.dart';
 
 class ArticlesWidget extends StatefulWidget {

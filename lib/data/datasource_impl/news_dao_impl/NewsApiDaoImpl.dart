@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
-import 'package:news_c16/datasource/NewsDao.dart';
-import 'package:news_c16/model/articles/ArticlesResponse.dart';
+
+import '../../datasource/NewsDao.dart';
+import '../../model/articles/ArticlesResponse.dart';
 @Injectable(as: NewsDao)
 class NewsApiDaoImpl implements NewsDao{
   ApiManager apiManager;

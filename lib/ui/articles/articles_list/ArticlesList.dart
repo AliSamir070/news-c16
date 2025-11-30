@@ -3,14 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c16/core/DI/di.dart';
 import 'package:news_c16/core/remote/network/ApiManager.dart';
-import 'package:news_c16/datasource_impl/news_dao_impl/NewsApiDaoImpl.dart';
-import 'package:news_c16/model/articles/ArticlesResponse.dart';
-import 'package:news_c16/repository_impl/NewsRepoImpl.dart';
+
 import 'package:news_c16/ui/articles/ArticleItem.dart';
 import 'package:news_c16/ui/articles/articles_list/ArticlesListViewModel.dart';
 
-import '../../../model/articles/Article.dart';
-import '../../../model/sources/Source.dart';
+import '../../../data/model/articles/Article.dart';
+import '../../../data/model/sources/Source.dart';
+
 
 class ArticlesList extends StatefulWidget {
   final Source source;

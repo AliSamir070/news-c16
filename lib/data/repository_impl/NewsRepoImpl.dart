@@ -1,9 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c16/core/remote/network/InternetChecker.dart';
-import 'package:news_c16/datasource/NewsDao.dart';
-import 'package:news_c16/model/articles/ArticlesResponse.dart';
 import 'package:news_c16/repository/NewsRepo.dart';
+
+import '../datasource/NewsDao.dart';
+import '../model/articles/ArticlesResponse.dart';
 @Injectable(as: NewsRepo)
 class NewsRepoImpl implements NewsRepo{
   NewsDao newsDao;
